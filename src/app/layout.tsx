@@ -5,7 +5,7 @@ import { libreFranklin } from "../lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "GnarZone",
+  title: { default: "GnarZone", template: "%s | GnarZone" },
   description: "How many days?",
 };
 
