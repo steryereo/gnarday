@@ -6,7 +6,7 @@ import * as schema from "@/src/db/schema";
 
 import { env } from "@/src/lib/env";
 import { db } from "../../db";
-import { mapStravaProfileToUser } from "./strava";
+import { getStravaUserInfo, mapStravaProfileToUser } from "./strava";
 
 export const auth = betterAuth({
   secret: env.BETTER_AUTH_SECRET,
@@ -37,36 +37,7 @@ export const auth = betterAuth({
           clientId: env.AUTH_STRAVA_ID,
           clientSecret: env.AUTH_STRAVA_SECRET,
           scopes: ["activity:read_all"],
-          getUserInfo: async (tokens) => {
-            const response = await fetch(
-              "https://www.strava.com/api/v3/athlete",
-              {
-                method: "GET",
-                cache: "no-store", // User info is dynamic
-                headers: {
-                  Authorization: `Bearer ${tokens.accessToken}`,
-                },
-              },
-            );
-
-            const profile = await response.json().catch(() => null);
-
-            if (!response.ok || typeof profile?.id !== "number") {
-              // TODO(#84): replace with Sentry.captureMessage once Sentry is set up.
-              // https://github.com/steryereo/gnarday/issues/84
-              console.error("[strava] /athlete request failed during sign-in", {
-                status: response.status,
-                errors: JSON.stringify(profile?.errors ?? profile),
-              });
-              return null;
-            }
-
-            return {
-              ...profile,
-              // BetterAuth requires an email address for the user
-              email: `${profile.id}@stravadummyemail.com`,
-            };
-          },
+          getUserInfo: (tokens) => getStravaUserInfo(tokens.accessToken),
           mapProfileToUser: mapStravaProfileToUser,
         },
       ],

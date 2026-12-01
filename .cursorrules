@@ -103,7 +103,7 @@ import { auth } from "@/src/lib/auth/auth";
 - Keep API keys and secrets in environment variables (`.env.local`)
 - Use Next.js environment variable conventions (`NEXT_PUBLIC_` for client, no prefix for server)
 - Use non-null assertions (`!`) for required environment variables: `process.env.VAR_NAME!`
-- Restrict image remote patterns to known domains in `next.config.js`
+- Restrict image remote patterns to known domains in `next.config.mjs`
 - Implement rate limiting for public endpoints
 - Use Better Auth's cookie-based session management (not localStorage)
 - Handle API errors gracefully with proper error messages

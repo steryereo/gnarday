@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import { getCurrentSession } from "@/src/data/auth";
 import { auth } from "@/src/lib/auth/auth";
+import { reportError } from "@/src/lib/monitoring/report";
 import { formatResults, getActivities } from "@/src/lib/strava";
 
 export async function getData() {
@@ -31,9 +32,7 @@ export async function getData() {
       headers: requestHeaders,
     }));
   } catch (error) {
-    console.error("[strava] could not get an access token", {
-      message: error instanceof Error ? error.message : String(error),
-    });
+    reportError(error, { tags: { provider: "strava" } });
   }
 
   if (!accessToken) {
