@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import Count from "@/src/components/Count";
+import CountErrorBoundary from "@/src/components/CountErrorBoundary";
 import CounterText from "@/src/components/CounterText";
 import AvatarSection from "@/src/components/AvatarSection";
 import Preferences from "@/src/components/Preferences";
@@ -26,7 +27,9 @@ export default async function Home() {
           }
         >
           <AvatarSection>
-            <Count />
+            <CountErrorBoundary>
+              <Count />
+            </CountErrorBoundary>
           </AvatarSection>
         </Suspense>
       </div>
