@@ -98,20 +98,11 @@
 
   --drop-shadow-solid-onyx: 0.05em 0.05em 0px #343839;
 
-  --animate-fade: fade 150ms ease-in 1;
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
-
-  @keyframes fade {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
 }
 
 @layer base {
