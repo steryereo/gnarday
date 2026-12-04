@@ -3,13 +3,15 @@
 import { catchError, type ErrorInfo } from "next/error";
 import { useEffect, useTransition } from "react";
 
+import { reportBoundaryError } from "@/src/lib/monitoring/report";
+
 const MIN_RETRY_MS = 500;
 
 function CountErrorFallback(_props: object, { error, retry }: ErrorInfo) {
   const [isRetrying, startTransition] = useTransition();
 
   useEffect(() => {
-    console.error(error);
+    reportBoundaryError(error);
   }, [error]);
 
   function handleRetry() {

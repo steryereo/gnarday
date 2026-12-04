@@ -21,6 +21,12 @@ export const envSchema = z.object({
       })
       .optional(),
   ),
+  NEXT_PUBLIC_SENTRY_DSN: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z
+      .url("NEXT_PUBLIC_SENTRY_DSN must be a full URL from your Sentry project")
+      .optional(),
+  ),
 });
 
 export const env = envSchema.parse(process.env);

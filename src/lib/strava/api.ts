@@ -1,3 +1,5 @@
+import { reportWarning } from "@/src/lib/monitoring/report";
+
 import { ACTIVITIES_URL } from "./constants";
 import { getSeasonStart } from "./season";
 import { SummaryActivity } from "./types";
@@ -63,9 +65,10 @@ export async function getActivities(
     }
 
     if (page === MAX_PAGES) {
-      console.warn(
-        `[strava] stopped after ${MAX_PAGES} pages; newer activities were not fetched`,
-      );
+      reportWarning("Strava activity fetch hit the page limit", {
+        tags: { provider: "strava" },
+        extra: { maxPages: MAX_PAGES, pageSize: PAGE_SIZE },
+      });
     }
   }
 

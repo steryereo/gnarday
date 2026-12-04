@@ -97,3 +97,18 @@ We use Drizzle ORM to manage database migrations, following "Option 3" from the 
 ```bash
 pnpm test
 ```
+
+## Error Monitoring
+
+Errors are reported to [Sentry](https://sentry.io). Sentry is off unless `NEXT_PUBLIC_SENTRY_DSN` is set, so local development and tests send nothing; reported errors are printed to the terminal instead.
+
+Production and Deploy Preview builds on Netlify use these environment variables:
+
+| Variable                 | Scope  | Purpose                                                                      |
+| ------------------------ | ------ | ---------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SENTRY_DSN` | All    | Where events are sent. It ends up in the browser bundle, so it isn't secret. |
+| `SENTRY_ORG`             | Builds | Sentry organization slug, for uploading source maps.                         |
+| `SENTRY_PROJECT`         | Builds | Sentry project slug, for uploading source maps.                              |
+| `SENTRY_AUTH_TOKEN`      | Builds | Sentry organization auth token, for uploading source maps. Keep secret.      |
+
+Events are tagged with Netlify's deploy context (`production` or `deploy-preview`) as the Sentry environment. User info, cookies, headers, request bodies, query strings, database query values and local variables are not collected.

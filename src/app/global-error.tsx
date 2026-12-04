@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 
+import { reportBoundaryError } from "@/src/lib/monitoring/report";
+
 import ErrorScreen from "@/src/components/ErrorScreen";
 import { Button } from "@/src/components/ui/button";
 import { libreFranklin } from "@/src/lib/fonts";
@@ -16,7 +18,7 @@ export default function GlobalError({
   retry: () => void;
 }) {
   useEffect(() => {
-    console.error(error);
+    reportBoundaryError(error);
   }, [error]);
 
   return (
