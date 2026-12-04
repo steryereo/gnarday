@@ -8,7 +8,6 @@ const ONE_DAY_IN_SECONDS = 24 * 60 * 60;
 const PAGE_SIZE = 200;
 const MAX_PAGES = 10;
 
-// TODO: use date-fns instead?
 function toEpochSeconds(dateString: string) {
   const millisecondEpoch = new Date(dateString).valueOf();
 
