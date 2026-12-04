@@ -11,6 +11,8 @@ import { getCurrentSession } from "@/src/data/auth";
 export default async function Home() {
   const session = await getCurrentSession();
 
+  throw new Error("Sentry server test from deploy preview");
+
   if (!session) {
     redirect("/login");
   }
