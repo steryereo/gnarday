@@ -22,7 +22,7 @@ export default async function PreferencesDrawer({
           <BoltIcon />
         </AccessibleIcon>
       </SheetTrigger>
-      <SheetContent>
+      <SheetContent side="bottom" className="rounded-t-xl">
         <SheetHeader>
           <SheetTitle>Settings</SheetTitle>
         </SheetHeader>
